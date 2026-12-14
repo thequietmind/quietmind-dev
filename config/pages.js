@@ -1,5 +1,7 @@
 import { lazy } from "react";
 
+const ZshAliases = lazy(() => import("@pages/zsh-aliases.mdx"));
+
 // Lazy load all MDX pages for code splitting
 // This reduces initial bundle size significantly
 const HomeMDX = lazy(() => import("@pages/home.mdx"));
@@ -33,6 +35,13 @@ export const pages = [
     component: ZshCommands,
     title: "Zsh Commands & Shell Aliases — Quiet Mind Creative",
     description: "Reference for Zsh commands and shell aliases included in the Quiet Mind macOS bootstrap configuration.",
+  },
+  {
+    name: "Zsh Aliases",
+    route: "/zsh-aliases",
+    component: ZshAliases,
+    title: "Zsh Alias Examples for macOS and Git — Quiet Mind Creative",
+    description: "Try three Zsh aliases in a clean terminal, check what they expand to, and save your favorites in .zshrc.",
   },
   {
     name: "Keyboard Shortcuts",

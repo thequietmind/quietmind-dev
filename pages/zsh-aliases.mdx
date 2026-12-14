@@ -1,0 +1,45 @@
+# Zsh alias examples for macOS and Git
+
+If you type the same command several times a day, give it a short name. Start in a temporary Zsh session so you can try these examples without changing your usual shortcuts.
+
+```sh
+zsh -f
+```
+
+## Go up two directories
+
+```sh
+alias up2='cd ../..'
+```
+
+From `~/code/my-project/src`, run `up2`. Check your location with `pwd`. You should be in `~/code`.
+
+## Check your branch before committing
+
+```sh
+alias gst='git status --short --branch'
+```
+
+In a Git checkout, run `gst`. The first line names the branch. A line like ` M README.md` means the file has unstaged edits.
+
+## Pass a path to an alias
+
+```sh
+alias gd='git diff --'
+```
+
+Run `gd "meeting notes.md"` to see the unstaged changes in just that file. Zsh expands the command and keeps the quoted path together. Git treats everything after `--` as a path, even a filename that starts with a dash.
+
+## Keep or remove a shortcut
+
+Inspect a definition with `alias gst`. Run `unalias gst` to drop it for this session. Type `exit` to leave the temporary shell.
+
+In your usual terminal, check for name collisions first.
+
+```sh
+type -a up2 gst gd
+```
+
+If a name already belongs to a command you use, choose another. Copy just the definitions you want into `~/.zshrc` (or `$ZDOTDIR/.zshrc` if you set that directory). Open a new tab and run `alias gst` to verify the saved definition. To remove it permanently, delete its line from the file.
+
+Browse the [Zsh commands reference](/zsh-commands/) for the shortcuts included in the Quiet Mind setup.
