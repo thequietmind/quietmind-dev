@@ -54,6 +54,15 @@
         gtag('js', new Date());
 
         gtag('config', 'G-9Q94FJXGYM');
+
+        document.addEventListener('click', function (event) {
+          const link = event.target.closest('a[href]');
+          if (link?.origin !== 'https://marketplace.visualstudio.com' || link.pathname !== '/items') return;
+          const extensionId = new URLSearchParams(link.search).get('itemName');
+          if (extensionId?.startsWith('ezrafree.')) {
+            gtag('event', 'vscode_extension_click', { extension_id: extensionId });
+          }
+        });
       })();
     </script>
   </head>
